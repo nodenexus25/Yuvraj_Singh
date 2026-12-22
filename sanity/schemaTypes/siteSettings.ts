@@ -37,6 +37,7 @@ export const siteSettings = defineType({
       fields: [
         defineField({ name: "github", type: "url", validation: (r) => r.required() }),
         defineField({ name: "linkedin", type: "url", validation: (r) => r.required() }),
+        defineField({ name: "x", title: "X", type: "url" }),
       ],
     }),
     defineField({

@@ -1,5 +1,5 @@
 import { Mail } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/lib/icons";
+import { GitHubIcon, LinkedInIcon, XIcon } from "@/lib/icons";
 import type { Site } from "@/lib/schemas";
 
 /** Slim fixed rail at 1280px and up. */
@@ -7,6 +7,7 @@ export function SocialRail({ site }: { site: Site }) {
   const items = [
     { href: site.socials.github, label: "GitHub", icon: <GitHubIcon size={18} />, external: true },
     { href: site.socials.linkedin, label: "LinkedIn", icon: <LinkedInIcon size={18} />, external: true },
+    ...(site.socials.x ? [{ href: site.socials.x, label: "X", icon: <XIcon size={16} />, external: true }] : []),
     { href: `mailto:${site.email}`, label: "Email", icon: <Mail size={18} aria-hidden="true" />, external: false },
   ];
   return (

@@ -2,7 +2,7 @@ import { Mail } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { CopyButton } from "@/components/ui/copy-button";
 import { ContactForm } from "./contact-form";
-import { GitHubIcon, LinkedInIcon } from "@/lib/icons";
+import { GitHubIcon, LinkedInIcon, XIcon } from "@/lib/icons";
 import type { Content } from "@/lib/schemas";
 
 export function isContactFormEnabled(): boolean {
@@ -54,6 +54,13 @@ export function Contact({ content, number }: { content: Content; number: string 
               <LinkedInIcon size={18} />
             </a>
           </li>
+          {site.socials.x && (
+            <li>
+              <a href={site.socials.x} target="_blank" rel="noopener noreferrer" aria-label="X" className="inline-flex size-11 items-center justify-center rounded-md text-muted hover:text-accent">
+                <XIcon size={16} />
+              </a>
+            </li>
+          )}
           <li>
             <a href={site.studio.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center px-2 font-mono text-[13px] text-muted hover:text-accent">
               {site.studio.name} ↗

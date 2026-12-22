@@ -113,6 +113,7 @@ function contactLines(content: Content): Line[] {
     key("email", site.email, `mailto:${site.email}`),
     key("linkedin", "yuvraj-singh-rawal", site.socials.linkedin),
     key("github", hostname(site.socials.github) + "/" + site.socials.github.split("/").pop(), site.socials.github),
+    ...(site.socials.x ? [key("x", "@" + site.socials.x.split("/").pop(), site.socials.x)] : []),
   ];
 }
 

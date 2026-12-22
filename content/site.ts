@@ -14,6 +14,7 @@ export const site = {
   socials: {
     github: "https://github.com/nodenexus25",
     linkedin: "https://www.linkedin.com/in/yuvraj-singh-rawal-b4159a257/",
+    x: "https://x.com/yuvrajsingh_o04",
   },
   employer: { name: "Sanjivani Edge", url: "https://sanjivaniedge.com" },
   studio: {

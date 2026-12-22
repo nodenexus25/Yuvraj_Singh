@@ -31,6 +31,7 @@ import {
   siTailwindcss,
   siTypescript,
   siWordpress,
+  siX,
   type SimpleIcon,
 } from "simple-icons";
 import {
@@ -87,6 +88,7 @@ export function LinkedInIcon({ size = 16, ...props }: IconProps) {
 }
 
 export const GitHubIcon = fromSimpleIcon(siGithub);
+export const XIcon = fromSimpleIcon(siX);
 
 const registry: Record<string, ComponentType<IconProps>> = {
   typescript: fromSimpleIcon(siTypescript),

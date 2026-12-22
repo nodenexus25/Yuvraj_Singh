@@ -32,7 +32,7 @@ export function personJsonLd(content: Content) {
     worksFor: { "@type": "Organization", name: site.employer.name, url: site.employer.url },
     alumniOf: content.education.map((e) => ({ "@type": "EducationalOrganization", name: e.school })),
     knowsAbout: content.skills.flatMap((g) => g.items.map((i) => i.name)).slice(0, 30),
-    sameAs: [site.socials.github, site.socials.linkedin],
+    sameAs: [site.socials.github, site.socials.linkedin, site.socials.x].filter((u): u is string => Boolean(u)),
   };
 }
 

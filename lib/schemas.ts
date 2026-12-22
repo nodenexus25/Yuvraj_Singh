@@ -32,7 +32,7 @@ export const siteSchema = z.object({
   timezone: z.string().min(1),
   email: z.email(),
   cvPath: z.string().startsWith("/"),
-  socials: z.object({ github: url, linkedin: url }),
+  socials: z.object({ github: url, linkedin: url, x: url.optional() }),
   employer: z.object({ name: z.string(), url }),
   studio: z.object({ name: z.string(), url, linkedin: url }),
   hero: z.object({
