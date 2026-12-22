@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "capture": "node scripts/capture-screenshots.mjs",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "seed:sanity": "node --experimental-strip-types --no-warnings scripts/seed-sanity.mjs"
   },
   "dependencies": {
     "@sanity/client": "^8.18.0",

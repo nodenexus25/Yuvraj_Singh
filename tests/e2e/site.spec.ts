@@ -162,3 +162,16 @@ test("security headers are set", async ({ request }) => {
   expect(h["x-frame-options"]).toBe("DENY");
   expect(h["x-powered-by"]).toBeUndefined();
 });
+
+test.describe("Sanity, switched off", () => {
+  test("the studio shows a notice and is not indexed", async ({ page }) => {
+    await page.goto("/studio");
+    await expect(page.getByText("The content studio is switched off.")).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  });
+
+  test("the revalidate webhook refuses requests without a secret", async ({ request }) => {
+    const res = await request.post("/api/revalidate", { data: {} });
+    expect([401, 501]).toContain(res.status());
+  });
+});

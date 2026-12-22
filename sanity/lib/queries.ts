@@ -11,7 +11,7 @@ export const contentQuery = /* groq */ `{
     }, null) },
     terminal, contact, github, clauduo, showClientResults
   },
-  "experience": *[_type == "experience"] | order(orderRank asc){
+  "experience": *[_type == "experience"] | order(order asc){
     "id": coalesce(slug.current, _id), role, company, companyUrl, location, start,
     "end": select(current == true => null, end), summary,
     "bullets": coalesce(bullets, []), "kind": coalesce(kind, "role"), "tags": coalesce(tags, [])
@@ -19,7 +19,7 @@ export const contentQuery = /* groq */ `{
   "education": *[_type == "education"] | order(start desc){
     "id": coalesce(slug.current, _id), degree, school, location, start, end, "details": coalesce(details, [])
   },
-  "skills": *[_type == "skillGroup"] | order(orderRank asc){ label, items[]{ name, icon } },
+  "skills": *[_type == "skillGroup"] | order(order asc){ label, items[]{ name, icon } },
   "projects": *[_type == "project"]{
     "slug": slug.current, title, type, "featured": coalesce(featured, false), order, summary, tags, footer,
     kicker, disclaimer,
@@ -33,6 +33,6 @@ export const contentQuery = /* groq */ `{
     "links": coalesce(links, {}),
     caseStudy{ problem, built, role, stack, "results": coalesce(results, []), "notes": coalesce(notes, []) }
   },
-  "services": *[_type == "service"] | order(orderRank asc){ title, body, icon },
+  "services": *[_type == "service"] | order(order asc){ title, body, icon },
   "kudos": *[_type == "kudos"]{ quote, name, org, "confirmed": coalesce(confirmed, false) }
 }`;

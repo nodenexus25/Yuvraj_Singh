@@ -4,6 +4,8 @@ import { z } from "zod";
 const yearMonth = z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/, "Use YYYY or YYYY-MM");
 const url = z.url();
 const iconKey = z.string().min(1);
+/** A path under /public, or an image uploaded to Sanity. */
+const imageSrc = z.string().refine((s) => s.startsWith("/") || s.startsWith("https://cdn.sanity.io/"), "Use a /public path or a Sanity image");
 
 export const linkSchema = z.object({ label: z.string().min(1), href: url });
 
@@ -44,7 +46,7 @@ export const siteSchema = z.object({
   about: z.object({
     paragraphs: z.array(z.string()).min(1),
     skillsIntro: z.string(),
-    portrait: z.object({ src: z.string(), alt: z.string(), width: z.number(), height: z.number() }).nullable(),
+    portrait: z.object({ src: imageSrc, alt: z.string(), width: z.number(), height: z.number() }).nullable(),
   }),
   terminal: z.object({ openTo: z.string(), currentWork: z.string(), suggestions: z.array(z.string()).min(1) }),
   contact: z.object({ heading: z.string(), body: z.string() }),
@@ -86,7 +88,7 @@ export const skillGroupSchema = z.object({
 
 export const projectTypeSchema = z.enum(["product", "client", "security"]);
 
-const imageSchema = z.object({ src: z.string().startsWith("/"), alt: z.string().min(1), caption: z.string().optional() });
+const imageSchema = z.object({ src: imageSrc, alt: z.string().min(1), caption: z.string().optional() });
 
 export const projectSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
@@ -102,8 +104,8 @@ export const projectSchema = z.object({
   disclaimer: z.string().optional(),
   image: z
     .object({
-      card: z.string().startsWith("/"),
-      hero: z.string().startsWith("/").optional(),
+      card: imageSrc,
+      hero: imageSrc.optional(),
       alt: z.string().min(1),
       /** Tall screenshots pan from top to bottom on hover. */
       tall: z.boolean().default(false),
