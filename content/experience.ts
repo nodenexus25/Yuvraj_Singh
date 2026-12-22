@@ -1,0 +1,70 @@
+import type { ExperienceInput } from "@/lib/schemas";
+
+export const experience = [
+  {
+    id: "sanjivani-edge",
+    role: "Software Developer",
+    company: "Sanjivani Edge Pvt. Ltd.",
+    companyUrl: "https://sanjivaniedge.com",
+    location: "Noida, India",
+    start: "2026-02",
+    end: null,
+    summary: "Building and running web platforms and internal systems for the business.",
+    bullets: [
+      "Develop enterprise web applications with React, Node.js, Python, FastAPI and PostgreSQL, for internal tools and client-facing systems.",
+      "Design REST APIs, database schemas and authentication with JWT, OAuth and role-based access control.",
+      "Test APIs, debug and review code to improve reliability, performance and security.",
+      "Handle Git workflows, deployments, production debugging and performance tuning.",
+    ],
+    tags: ["React", "Node.js", "FastAPI", "PostgreSQL"],
+  },
+  {
+    id: "mangalayan",
+    role: "Founder & Freelance Software Developer",
+    company: "Mangalayan",
+    companyUrl: "https://mangalayan.com",
+    start: "2023",
+    end: null,
+    summary: "A design and engineering studio building websites, apps, SaaS platforms and brands.",
+    bullets: [
+      "Delivered websites, web apps and e-commerce stores for 20+ clients.",
+      "Own each project from the first requirements call through design, build, launch and support.",
+      "Build responsive sites with React, Next.js, TypeScript, WordPress and Shopify, plus backend features, API integrations and custom business workflows.",
+      "Published Clauduo, an open-source VS Code extension.",
+    ],
+    tags: ["Next.js", "Shopify", "WordPress"],
+  },
+  {
+    id: "rkgeps",
+    role: "Front-End Developer Intern",
+    company: "RKGEPS Pvt. Ltd.",
+    location: "Pune, India",
+    start: "2025-01",
+    end: "2025-03",
+    bullets: [
+      "Built responsive interfaces and admin dashboards with React, JavaScript and Tailwind CSS.",
+      "Worked with the design and development teams on UI features, including theme switching.",
+    ],
+    tags: ["React", "Tailwind CSS"],
+  },
+  {
+    id: "atomic-house",
+    role: "Web Developer Intern",
+    company: "Atomic House",
+    companyUrl: "https://atomichouse.co",
+    start: "2024-09",
+    end: "2024-12",
+    bullets: [
+      "Built and customized WordPress and Shopify sites, including themes and plugins.",
+      "Improved speed, mobile usability and SEO, contributing to a 35% increase in website traffic.",
+    ],
+    tags: ["WordPress", "Shopify", "SEO"],
+  },
+  {
+    id: "animeera",
+    role: "Founder",
+    company: "AnimeERA",
+    kind: "earlier",
+    summary: "My first business: an online action-figure store that fulfilled 300+ orders in 12 months.",
+  },
+] satisfies ExperienceInput[];

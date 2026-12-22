@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Design tokens ─────────────────────────────────────────────────────────── */
+:root {
+  --bg: #f1f2f5;
+  --surface: #ffffff;
+  --text: #15181e;
+  --muted: #596170;
+  --border: #d5d8de;
+  --accent: #c20e2b;
+  --accent-tint: color-mix(in srgb, var(--accent) 9%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+  --dot: color-mix(in srgb, var(--text) 13%, transparent);
+  --glow: color-mix(in srgb, var(--accent) 10%, transparent);
+  --shadow:
+    0 1px 2px rgb(21 24 30 / 0.04), 0 4px 12px rgb(21 24 30 / 0.05), 0 12px 32px -12px rgb(21 24 30 / 0.12);
+  --shadow-lift:
+    0 2px 4px rgb(21 24 30 / 0.05), 0 10px 24px rgb(21 24 30 / 0.08), 0 24px 48px -16px rgb(21 24 30 / 0.18);
+  --header-h: 72px;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0e1116;
+  --surface: #161a21;
+  --text: #e9ecf1;
+  --muted: #9aa3b2;
+  --border: #272d37;
+  --accent: #ff6b7f;
+  --dot: color-mix(in srgb, var(--text) 9%, transparent);
+  --glow: color-mix(in srgb, var(--accent) 9%, transparent);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
+  --shadow-lift: 0 2px 6px rgb(0 0 0 / 0.35), 0 18px 40px rgb(0 0 0 / 0.4);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-tint: var(--accent-tint);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --shadow-card: var(--shadow);
+  --shadow-lift: var(--shadow-lift);
+  --breakpoint-xs: 26rem;
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────────── */
+html {
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+html[data-motion="on"] {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+/* Background: dot grid plus one soft glow, fixed behind content. */
+.page-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 30px 30px;
+  background-position: -15px -15px;
+}
+.page-backdrop::after {
+  content: "";
+  position: absolute;
+  width: 1100px;
+  height: 1100px;
+  left: calc(50% - 550px + var(--glow-x, 0px));
+  top: calc(-420px + var(--glow-y, 0px));
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  transition: left 1.2s ease-out, top 1.2s ease-out;
+}
+
+/* ── Typography helpers ───────────────────────────────────────────────────── */
+.label {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.measure {
+  max-width: 64ch;
+}
+
+.link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.2s;
+}
+.link:hover {
+  text-decoration-color: var(--accent);
+}
+
+/* ── Cards and buttons ────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+.card-hover:hover,
+.card-hover:focus-within {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  color: var(--accent);
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.875rem;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+.btn:hover {
+  background: var(--accent-tint);
+}
+.btn[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* Screenshot pans top to bottom on hover (tall client captures). */
+.pan-frame {
+  overflow: hidden;
+}
+.pan-image {
+  transition: object-position 6s ease-in-out;
+  object-position: top center;
+}
+.group:hover .pan-image.is-tall,
+.group:focus-within .pan-image.is-tall {
+  object-position: bottom center;
+}
+
+/* ── Reveal on scroll ─────────────────────────────────────────────────────────
+   Nothing is hidden in the server HTML. After hydration, the client marks
+   off-screen sections "pending" and reveals them once as they enter view. */
+[data-reveal="pending"] .reveal-item {
+  opacity: 0;
+  transform: translateY(16px);
+}
+[data-reveal="in"] .reveal-item {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pan-image,
+  .page-backdrop::after,
+  .card {
+    transition: none;
+  }
+}
+
+@media print {
+  .page-backdrop,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  [data-reveal] .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+}
