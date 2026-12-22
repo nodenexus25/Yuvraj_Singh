@@ -17,6 +17,19 @@ test.describe("home page", () => {
     expect(html).not.toMatch(/(?:\+91[\s-]?)?\b[6-9]\d{9}\b/);
   });
 
+  test("every image loads", async ({ page, request }) => {
+    await page.goto("/");
+    const srcs = await page.$$eval("img", (imgs) => imgs.map((i) => i.currentSrc || i.src).filter(Boolean));
+    expect(srcs.length).toBeGreaterThan(5);
+    for (const src of new Set(srcs)) {
+      const res = await request.get(src);
+      expect(res.status(), src).toBe(200);
+    }
+    for (const file of ["/work/school-erp.webp", "/work/clauduo-hero.webp"]) {
+      expect((await request.get(file)).status(), file).toBe(200);
+    }
+  });
+
   test("external links open safely", async ({ page }) => {
     await page.goto("/");
     const unsafe = await page.$$eval('a[target="_blank"]', (links) =>
@@ -75,7 +88,7 @@ test.describe("navigation", () => {
 });
 
 test.describe("work filters", () => {
-  const cards = (page: import("@playwright/test").Page) => page.locator("section#work li[data-slug]");
+  const cards = (page: import("@playwright/test").Page) => page.locator("section#work li[data-slug]:visible");
 
   test("filters change the grid and the URL", async ({ page }) => {
     await page.goto("/");

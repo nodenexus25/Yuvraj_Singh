@@ -23,9 +23,6 @@ importers:
       lucide-react:
         specifier: ^1.95.0
         version: 1.95.0(@types/react@19.3.4)(react@19.3.1)
-      motion:
-        specifier: ^15.0.3
-        version: 15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       next:
         specifier: 16.5.3
         version: 16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)

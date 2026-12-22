@@ -203,6 +203,38 @@ a {
   transition-delay: calc(var(--i, 0) * 60ms);
 }
 
+/* ── Work filters ─────────────────────────────────────────────────────────────
+   Cards are server-rendered; the client only sets data-filter on the wrapper. */
+[data-filter="product"] .work-item:not([data-type="product"]),
+[data-filter="client"] .work-item:not([data-type="client"]),
+[data-filter="security"] .work-item:not([data-type="security"]) {
+  display: none;
+}
+html[data-motion="on"] [data-filter-changed] .work-item {
+  animation: fade-scale-in 0.22s ease-out both;
+}
+
+/* ── Small entrance animations (menu, terminal) ───────────────────────────── */
+@keyframes fade-scale-in {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-up-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html[data-motion="on"] .anim-fade-in {
+  animation: fade-in 0.2s ease-out both;
+}
+html[data-motion="on"] .anim-fade-up {
+  animation: fade-up-in 0.25s ease-out both;
+  animation-delay: calc(var(--i, 0) * 30ms);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pan-image,
   .page-backdrop::after,

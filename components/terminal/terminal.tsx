@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "motion/react";
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { CopyButton } from "@/components/ui/copy-button";
 import { respond, whoami, type Line } from "@/lib/terminal";
@@ -105,13 +104,7 @@ export function Terminal({ content }: { content: Content }) {
         onClick={() => inputRef.current?.focus()}
       >
         {entries.map((entry) => (
-          <motion.div
-            key={entry.id}
-            className="mb-3"
-            initial={entry.id === 0 ? false : { opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.18 }}
-          >
+          <div key={entry.id} className={entry.id === 0 ? "mb-3" : "anim-fade-up mb-3"}>
             {entry.input !== undefined && (
               <div>
                 <span className="text-accent" aria-hidden="true">
@@ -125,7 +118,7 @@ export function Terminal({ content }: { content: Content }) {
                 <OutputLine key={i} line={line} />
               ))}
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
 
@@ -145,7 +138,7 @@ export function Terminal({ content }: { content: Content }) {
           spellCheck={false}
           maxLength={200}
           placeholder="ask me something, or type help"
-          className="min-h-11 w-full bg-transparent text-text placeholder:text-muted/80 focus:outline-none"
+          className="min-h-11 w-full bg-transparent text-text placeholder:text-muted focus:outline-none"
         />
       </form>
 

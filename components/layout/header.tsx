@@ -1,9 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
 import { Menu, Moon, Pause, Play, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import Link from "next/link";
 import { Monogram } from "@/components/ui/monogram";
 import { useMotionPreference } from "@/components/motion/motion-provider";
@@ -157,19 +156,14 @@ function MobileMenu({ open, onClose, sections, active }: { open: boolean; onClos
   }, [open, onClose]);
 
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
+    open && (
+        <div
           ref={panelRef}
           id="mobile-menu"
           role="dialog"
           aria-modal="true"
           aria-label="Site navigation"
-          className="fixed inset-0 z-50 flex flex-col bg-bg/97 px-6 pt-4 pb-10 backdrop-blur-sm lg:hidden"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
+          className="anim-fade-in fixed inset-0 z-50 flex flex-col bg-bg/97 px-6 pt-4 pb-10 backdrop-blur-sm lg:hidden"
         >
           <div className="flex h-14 items-center justify-end">
             <button
@@ -184,20 +178,14 @@ function MobileMenu({ open, onClose, sections, active }: { open: boolean; onClos
           <nav aria-label="Mobile" className="mt-4 flex-1 overflow-y-auto">
             <ul className="grid gap-1">
               {sections.map((s, i) => (
-                <motion.li
-                  key={s.id}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.03 * i, duration: 0.25 }}
-                >
+                <li key={s.id} className="anim-fade-up" style={{ "--i": i } as CSSProperties}>
                   <NavLink section={s} active={active === s.id} onClick={onClose} large />
-                </motion.li>
+                </li>
               ))}
             </ul>
           </nav>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        </div>
+      )
   );
 }
 

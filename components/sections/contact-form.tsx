@@ -32,7 +32,7 @@ function Field({
     "aria-invalid": error ? true : undefined,
     "aria-describedby": error ? errorId : undefined,
     className:
-      "w-full rounded-md border border-border bg-surface px-3.5 py-2.5 text-[15px] text-text placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-accent aria-[invalid=true]:border-accent",
+      "w-full rounded-md border border-border bg-surface px-3.5 py-2.5 text-[15px] text-text placeholder:text-muted transition-colors focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-accent aria-[invalid=true]:border-accent",
   };
   return (
     <div className="text-left">

@@ -12,10 +12,12 @@ const knownSlugs = new Set(projects.map((p) => p.slug));
 export function proxy(request: NextRequest) {
   if (isSanityConfigured()) return;
   const slug = decodeURIComponent(request.nextUrl.pathname.split("/")[2] ?? "");
-  if (!slug || knownSlugs.has(slug)) return;
+  // Files in public/work (screenshots) share the /work prefix: never touch them.
+  if (!slug || slug.includes(".") || knownSlugs.has(slug)) return;
   return NextResponse.rewrite(new URL("/_missing", request.url), { status: 404 });
 }
 
 export const config = {
-  matcher: "/work/:slug",
+  // Slugs only: paths with a dot are files in public/work.
+  matcher: "/work/:slug([^/.]+)",
 };

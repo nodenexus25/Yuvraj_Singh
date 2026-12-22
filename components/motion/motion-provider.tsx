@@ -1,6 +1,5 @@
 "use client";
 
-import { MotionConfig } from "motion/react";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 
 type MotionState = { enabled: boolean; ready: boolean; toggle: () => void };
@@ -51,7 +50,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
 
   return (
     <MotionContext.Provider value={{ enabled, ready, toggle }}>
-      <MotionConfig reducedMotion={enabled ? "never" : "always"}>{children}</MotionConfig>
+      {children}
     </MotionContext.Provider>
   );
 }
